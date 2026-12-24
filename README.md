@@ -1,10 +1,10 @@
-# Pixel Wing
+# Healthy Bird
 
-A classic, retro pixel-art arcade game built as an installable Progressive Web App (PWA) for iPhone and Android—with zero external dependencies.
+A classic, retro pixel-art arcade game where you dodge towering stacks of junk food (burgers, donuts, pizza, fries, cake, and soda), built as an installable Progressive Web App (PWA) for Android and iPhone.
 
 ## Features
 - **Classic unforgiving physics** tuned at the authentic `288×512` logical resolution
-- **Crisp 16-bit pixel art** — animated 3-frame bird, shaded pipes, parallax clouds/city/hills, custom bitmap font, and twinkling stars
+- **Crisp 16-bit pixel art** — animated 3-frame bird, stacked junk food towers, parallax clouds/city/hills, custom bitmap font, and twinkling stars
 - **Smooth day → sunset → night → dawn sky cycle** as your score climbs
 - **Retro 8-bit Web Audio SFX** (flap, point, hit, fall, medal) with mute toggle and subtle phone haptics
 - **Arcade scoreboard** with Bronze (`10`), Silver (`20`), Gold (`30`), and Platinum (`40+`) medals, local high score persistence, and a flashing `NEW` badge

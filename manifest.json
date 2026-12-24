@@ -1,7 +1,7 @@
 {
-  "name": "Pixel Wing",
-  "short_name": "Pixel Wing",
-  "description": "Classic retro pixel-art Flappy Bird arcade game.",
+  "name": "Healthy Bird",
+  "short_name": "Healthy Bird",
+  "description": "Dodge stacks of junk food in this classic retro pixel-art arcade game.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

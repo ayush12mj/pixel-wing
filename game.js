@@ -666,7 +666,8 @@
     pipes.push({
       x,
       topH,
-      scored: false
+      scored: false,
+      seed: Math.floor(Math.random() * 100000)
     });
   }
 
@@ -1145,55 +1146,315 @@
     }
   }
 
+  function drawFoodBurger(x, y, h, rim) {
+    // Bold espresso outline matching exact PIPE_WIDTH (52px)
+    ctx.fillStyle = rim;
+    ctx.fillRect(x, y, PIPE_WIDTH, h);
+
+    // Top toasted sesame bun
+    ctx.fillStyle = '#e09134';
+    ctx.fillRect(x + 2, y + 2, PIPE_WIDTH - 4, 6);
+    ctx.fillStyle = '#f5ba5b';
+    ctx.fillRect(x + 4, y + 2, PIPE_WIDTH - 12, 3);
+    ctx.fillStyle = '#c47420';
+    ctx.fillRect(x + PIPE_WIDTH - 8, y + 2, 6, 6);
+    // Sesame seeds
+    ctx.fillStyle = '#fff4c9';
+    ctx.fillRect(x + 8, y + 4, 3, 2);
+    ctx.fillRect(x + 19, y + 3, 3, 2);
+    ctx.fillRect(x + 31, y + 4, 3, 2);
+    ctx.fillRect(x + 41, y + 3, 2, 2);
+
+    // Crisp wavy lettuce
+    ctx.fillStyle = '#5ab836';
+    ctx.fillRect(x + 2, y + 8, PIPE_WIDTH - 4, 3);
+    ctx.fillStyle = '#8ee052';
+    ctx.fillRect(x + 4, y + 8, 8, 2);
+    ctx.fillRect(x + 18, y + 8, 10, 2);
+    ctx.fillRect(x + 35, y + 8, 9, 2);
+
+    // Tomato red strip
+    ctx.fillStyle = '#df3f2e';
+    ctx.fillRect(x + 2, y + 11, PIPE_WIDTH - 4, 2);
+    ctx.fillStyle = '#f76e57';
+    ctx.fillRect(x + 5, y + 11, 14, 1);
+
+    // Seared beef patty
+    ctx.fillStyle = '#6b361e';
+    ctx.fillRect(x + 2, y + 13, PIPE_WIDTH - 4, 5);
+    ctx.fillStyle = '#8a4a2b';
+    ctx.fillRect(x + 4, y + 14, PIPE_WIDTH - 14, 2);
+    ctx.fillStyle = '#4a2312';
+    ctx.fillRect(x + 12, y + 15, 4, 2);
+    ctx.fillRect(x + 28, y + 14, 5, 2);
+
+    // Melted cheddar cheese drape on top of patty
+    ctx.fillStyle = '#fcd13a';
+    ctx.fillRect(x + 4, y + 12, 10, 3);
+    ctx.fillRect(x + 6, y + 15, 6, 2);
+    ctx.fillRect(x + 20, y + 12, 12, 3);
+    ctx.fillRect(x + 24, y + 15, 5, 3);
+    ctx.fillRect(x + 39, y + 12, 8, 3);
+    ctx.fillRect(x + 42, y + 15, 4, 2);
+
+    // Bottom toasted bun
+    ctx.fillStyle = '#e09134';
+    ctx.fillRect(x + 2, y + 18, PIPE_WIDTH - 4, h - 20);
+    ctx.fillStyle = '#f5ba5b';
+    ctx.fillRect(x + 4, y + 18, PIPE_WIDTH - 16, 2);
+    ctx.fillStyle = '#bd6f1c';
+    ctx.fillRect(x + PIPE_WIDTH - 9, y + 18, 7, h - 20);
+  }
+
+  function drawFoodDonut(x, y, h, rim) {
+    ctx.fillStyle = rim;
+    ctx.fillRect(x, y, PIPE_WIDTH, h);
+
+    // Fried golden dough base
+    ctx.fillStyle = '#d99038';
+    ctx.fillRect(x + 2, y + 2, PIPE_WIDTH - 4, h - 4);
+    ctx.fillStyle = '#f2be6b';
+    ctx.fillRect(x + 4, y + 11, PIPE_WIDTH - 14, 3);
+    ctx.fillStyle = '#b56e21';
+    ctx.fillRect(x + PIPE_WIDTH - 8, y + 2, 6, h - 4);
+
+    // Strawberry pink glossy frosting with wavy drips
+    ctx.fillStyle = '#f26ca7';
+    ctx.fillRect(x + 2, y + 2, PIPE_WIDTH - 4, 8);
+    ctx.fillRect(x + 5, y + 10, 7, 4);
+    ctx.fillRect(x + 17, y + 10, 8, 5);
+    ctx.fillRect(x + 31, y + 10, 7, 3);
+    ctx.fillRect(x + 41, y + 10, 6, 4);
+    // Gloss highlight
+    ctx.fillStyle = '#ffb3d6';
+    ctx.fillRect(x + 4, y + 3, PIPE_WIDTH - 16, 2);
+    ctx.fillRect(x + 7, y + 5, 10, 1);
+
+    // Rainbow sprinkles
+    ctx.fillStyle = '#ffe94d';
+    ctx.fillRect(x + 8, y + 6, 4, 2);
+    ctx.fillRect(x + 36, y + 5, 4, 2);
+    ctx.fillStyle = '#4be3e8';
+    ctx.fillRect(x + 18, y + 5, 3, 2);
+    ctx.fillRect(x + 43, y + 8, 3, 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(x + 25, y + 8, 4, 2);
+    ctx.fillRect(x + 11, y + 10, 2, 2);
+    ctx.fillStyle = '#8ef04d';
+    ctx.fillRect(x + 30, y + 6, 3, 2);
+
+    // Glazed bottom stripe
+    ctx.fillStyle = '#fff5d6';
+    ctx.fillRect(x + 4, y + h - 5, PIPE_WIDTH - 10, 2);
+  }
+
+  function drawFoodPizza(x, y, h, rim) {
+    ctx.fillStyle = rim;
+    ctx.fillRect(x, y, PIPE_WIDTH, h);
+
+    // Crust rim on left/right + bottom golden crust
+    ctx.fillStyle = '#d48d3a';
+    ctx.fillRect(x + 2, y + 2, PIPE_WIDTH - 4, h - 4);
+    ctx.fillStyle = '#eda953';
+    ctx.fillRect(x + 2, y + 2, PIPE_WIDTH - 8, 4);
+
+    // Tomato sauce rim
+    ctx.fillStyle = '#cf3827';
+    ctx.fillRect(x + 4, y + 6, PIPE_WIDTH - 8, h - 10);
+
+    // Bubbling mozzarella cheese
+    ctx.fillStyle = '#fcdb4f';
+    ctx.fillRect(x + 6, y + 7, PIPE_WIDTH - 12, h - 12);
+    ctx.fillStyle = '#fff29c';
+    ctx.fillRect(x + 8, y + 8, PIPE_WIDTH - 22, 2);
+    // Melted cheese drips over sauce edge
+    ctx.fillRect(x + 10, y + h - 6, 6, 3);
+    ctx.fillRect(x + 26, y + h - 6, 8, 3);
+
+    // Pepperoni discs
+    const peps = [[9, 9], [22, 11], [35, 9]];
+    for (const [px, py] of peps) {
+      ctx.fillStyle = '#b82924';
+      ctx.fillRect(x + px, y + py, 7, 5);
+      ctx.fillStyle = '#e0463d';
+      ctx.fillRect(x + px + 1, y + py + 1, 5, 3);
+      ctx.fillStyle = '#ff9180';
+      ctx.fillRect(x + px + 1, y + py + 1, 2, 1);
+    }
+    // Basil herb flecks
+    ctx.fillStyle = '#3b8c2a';
+    ctx.fillRect(x + 18, y + 9, 2, 2);
+    ctx.fillRect(x + 31, y + 14, 2, 2);
+    ctx.fillRect(x + 43, y + 12, 2, 2);
+  }
+
+  function drawFoodFries(x, y, h, rim) {
+    ctx.fillStyle = rim;
+    ctx.fillRect(x, y, PIPE_WIDTH, h);
+
+    // Background dark inside carton top
+    ctx.fillStyle = '#5c1f16';
+    ctx.fillRect(x + 2, y + 2, PIPE_WIDTH - 4, 11);
+
+    // Golden crispy salted french fries filling full top row cleanly
+    const fries = [
+      [3, 2, 5], [9, 3, 4], [14, 2, 5], [20, 4, 5],
+      [26, 2, 5], [32, 3, 4], [37, 2, 5], [43, 3, 6]
+    ];
+    for (const [fx, fy, fw] of fries) {
+      ctx.fillStyle = '#f5be2c';
+      ctx.fillRect(x + fx, y + fy, fw, 11 - fy + 2);
+      ctx.fillStyle = '#ffe570';
+      ctx.fillRect(x + fx, y + fy, Math.max(1, fw - 2), 9 - fy + 2);
+      ctx.fillStyle = '#cf8c17';
+      ctx.fillRect(x + fx + fw - 1, y + fy, 1, 11 - fy + 2);
+    }
+
+    // Classic red fast-food carton
+    ctx.fillStyle = '#d93226';
+    ctx.fillRect(x + 2, y + 11, PIPE_WIDTH - 4, h - 13);
+    ctx.fillStyle = '#f25746';
+    ctx.fillRect(x + 4, y + 12, 9, h - 15);
+    ctx.fillStyle = '#9e1f16';
+    ctx.fillRect(x + PIPE_WIDTH - 9, y + 11, 7, h - 13);
+    // Curved golden trim lip
+    ctx.fillStyle = '#ffd138';
+    ctx.fillRect(x + 2, y + 11, PIPE_WIDTH - 4, 2);
+    // Crisp golden pixel arch badge in center
+    ctx.fillRect(x + 19, y + 15, 3, 6);
+    ctx.fillRect(x + 24, y + 16, 3, 5);
+    ctx.fillRect(x + 29, y + 15, 3, 6);
+    ctx.fillRect(x + 21, y + 14, 9, 2);
+  }
+
+  function drawFoodCake(x, y, h, rim) {
+    ctx.fillStyle = rim;
+    ctx.fillRect(x, y, PIPE_WIDTH, h);
+
+    // Whipped vanilla frosting top with cherry specks
+    ctx.fillStyle = '#fff5e6';
+    ctx.fillRect(x + 2, y + 2, PIPE_WIDTH - 4, 5);
+    ctx.fillStyle = '#ffe2e8';
+    ctx.fillRect(x + 4, y + 5, PIPE_WIDTH - 8, 2);
+    // Cherries
+    ctx.fillStyle = '#d92836';
+    ctx.fillRect(x + 11, y + 3, 4, 3);
+    ctx.fillRect(x + 24, y + 3, 4, 3);
+    ctx.fillRect(x + 37, y + 3, 4, 3);
+    ctx.fillStyle = '#ff9ea6';
+    ctx.fillRect(x + 12, y + 3, 1, 1);
+    ctx.fillRect(x + 25, y + 3, 1, 1);
+    ctx.fillRect(x + 38, y + 3, 1, 1);
+
+    // Upper chocolate sponge
+    ctx.fillStyle = '#5c311d';
+    ctx.fillRect(x + 2, y + 7, PIPE_WIDTH - 4, 5);
+    ctx.fillStyle = '#754026';
+    ctx.fillRect(x + 4, y + 8, PIPE_WIDTH - 14, 3);
+
+    // Strawberry jam + cream middle layer
+    ctx.fillStyle = '#e84162';
+    ctx.fillRect(x + 2, y + 12, PIPE_WIDTH - 4, 2);
+    ctx.fillStyle = '#fff3d9';
+    ctx.fillRect(x + 2, y + 14, PIPE_WIDTH - 4, 3);
+
+    // Lower chocolate sponge
+    ctx.fillStyle = '#5c311d';
+    ctx.fillRect(x + 2, y + 17, PIPE_WIDTH - 4, h - 19);
+    ctx.fillStyle = '#3f2012';
+    ctx.fillRect(x + PIPE_WIDTH - 8, y + 7, 6, h - 9);
+  }
+
+  function drawFoodSoda(x, y, h, rim) {
+    ctx.fillStyle = rim;
+    ctx.fillRect(x, y, PIPE_WIDTH, h);
+
+    // Crisp silver/white lid rim
+    ctx.fillStyle = '#edf4f7';
+    ctx.fillRect(x + 2, y + 2, PIPE_WIDTH - 4, 4);
+    ctx.fillStyle = '#b9cbd4';
+    ctx.fillRect(x + 2, y + 5, PIPE_WIDTH - 4, 2);
+
+    // Retro red & white vertical striped soda cup
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(x + 2, y + 7, PIPE_WIDTH - 4, h - 9);
+    ctx.fillStyle = '#e0362f';
+    for (let sx = 4; sx < PIPE_WIDTH - 4; sx += 10) {
+      ctx.fillRect(x + sx, y + 7, 5, h - 9);
+    }
+    // Ice sparkle highlight left + shadow right
+    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    ctx.fillRect(x + 5, y + 8, 4, h - 11);
+    ctx.fillStyle = 'rgba(46,29,17,0.22)';
+    ctx.fillRect(x + PIPE_WIDTH - 9, y + 7, 7, h - 9);
+
+    // Little red bubble/drop stripe
+    ctx.fillStyle = '#d93226';
+    ctx.fillRect(x + 2, y + Math.floor(h / 2) + 1, PIPE_WIDTH - 4, 3);
+    ctx.fillStyle = '#ffd633';
+    ctx.fillRect(x + 14, y + Math.floor(h / 2) + 1, 24, 3);
+  }
+
+  const JUNK_FOODS = [
+    { h: 24, draw: drawFoodBurger },
+    { h: 22, draw: drawFoodDonut },
+    { h: 22, draw: drawFoodPizza },
+    { h: 26, draw: drawFoodFries },
+    { h: 24, draw: drawFoodCake },
+    { h: 26, draw: drawFoodSoda }
+  ];
+
+  function drawJunkStack(x, edgeY, dir, limitY, seed, rim) {
+    // dir = -1 builds UP from top gap edge to 0; dir = +1 builds DOWN from bottom gap edge to GROUND_Y
+    ctx.save();
+    ctx.beginPath();
+    if (dir < 0) {
+      ctx.rect(x - 1, 0, PIPE_WIDTH + 2, Math.max(0, edgeY));
+    } else {
+      ctx.rect(x - 1, edgeY, PIPE_WIDTH + 2, Math.max(0, limitY - edgeY));
+    }
+    ctx.clip();
+
+    let cursorY = edgeY;
+    let idx = 0;
+    while (dir < 0 ? cursorY > 0 : cursorY < limitY) {
+      const pick = (seed + idx * 5 + Math.floor(idx / 2)) % JUNK_FOODS.length;
+      const food = JUNK_FOODS[pick];
+      const fy = dir < 0 ? cursorY - food.h : cursorY;
+      food.draw(x, fy, food.h, rim);
+      // Subtle ambient depth shadow between stacked foods
+      ctx.fillStyle = 'rgba(46,29,17,0.22)';
+      if (dir < 0) {
+        ctx.fillRect(x + 2, fy + 1, PIPE_WIDTH - 4, 2);
+      } else {
+        ctx.fillRect(x + 2, fy + food.h - 2, PIPE_WIDTH - 4, 2);
+      }
+      cursorY += dir * food.h;
+      idx++;
+    }
+
+    // Subtle atmospheric night tint so stacks sit naturally in sunset/night skies
+    if (currentPal.starAlpha > 0.08) {
+      const tintA = Math.min(0.28, currentPal.starAlpha * 0.24);
+      ctx.fillStyle = `rgba(18, 28, 58, ${tintA.toFixed(2)})`;
+      if (dir < 0) ctx.fillRect(x, 0, PIPE_WIDTH, edgeY);
+      else ctx.fillRect(x, edgeY, PIPE_WIDTH, limitY - edgeY);
+    }
+
+    ctx.restore();
+  }
+
   function drawPipe(p) {
     const x = Math.round(p.x);
     const rim = rgbCss(currentPal.pipeRim);
-    const light = rgbCss(currentPal.pipeLight);
-    const mid = rgbCss(currentPal.pipeMid);
-    const dark = rgbCss(currentPal.pipeDark);
+    const seed = p.seed ?? 0;
 
-    const drawShaft = (y, h) => {
-      if (h <= 0) return;
-      ctx.fillStyle = rim;
-      ctx.fillRect(x + 2, y, PIPE_WIDTH - 4, h);
-      ctx.fillStyle = mid;
-      ctx.fillRect(x + 4, y, PIPE_WIDTH - 8, h);
-      // Specular bevel highlight on left
-      ctx.fillStyle = light;
-      ctx.fillRect(x + 7, y, 6, h);
-      ctx.fillRect(x + 16, y, 2, h);
-      // Deep shadow right edge
-      ctx.fillStyle = dark;
-      ctx.fillRect(x + PIPE_WIDTH - 14, y, 8, h);
-      ctx.fillRect(x + PIPE_WIDTH - 6, y, 2, h);
-    };
+    // Top stack (builds UP from gap edge)
+    drawJunkStack(x, p.topH, -1, 0, seed, rim);
 
-    const drawCap = (y) => {
-      const capH = 24;
-      ctx.fillStyle = rim;
-      ctx.fillRect(x, y, PIPE_WIDTH, capH);
-      ctx.fillStyle = mid;
-      ctx.fillRect(x + 2, y + 2, PIPE_WIDTH - 4, capH - 4);
-      ctx.fillStyle = light;
-      ctx.fillRect(x + 5, y + 2, 7, capH - 4);
-      ctx.fillRect(x + 15, y + 2, 2, capH - 4);
-      ctx.fillStyle = dark;
-      ctx.fillRect(x + PIPE_WIDTH - 13, y + 2, 9, capH - 4);
-      // Subtle top/bottom lip shade
-      ctx.fillStyle = light;
-      ctx.fillRect(x + 2, y + 2, PIPE_WIDTH - 16, 2);
-      ctx.fillStyle = dark;
-      ctx.fillRect(x + 2, y + capH - 4, PIPE_WIDTH - 4, 2);
-    };
-
-    // Top pipe
-    drawShaft(0, p.topH - 22);
-    drawCap(p.topH - 24);
-
-    // Bottom pipe
+    // Bottom stack (builds DOWN from gap edge)
     const botY = p.topH + PIPE_GAP;
-    drawCap(botY);
-    drawShaft(botY + 24, GROUND_Y - (botY + 24));
+    drawJunkStack(x, botY, 1, GROUND_Y, seed + 3, rim);
   }
 
   function drawGround() {
@@ -1415,13 +1676,13 @@
 
   function drawTitleOverlay() {
     const bob = Math.round(Math.sin(time * 3.8) * 3);
-    drawPixelText('PIXEL', W / 2, 96 + bob, 5, '#ffe052', {
+    drawPixelText('HEALTHY', W / 2, 96 + bob, 5, '#8ee856', {
       outline: '#2e1d11',
       outlineW: 3,
       shadow: 'rgba(0,0,0,0.28)',
       shadowOff: 4
     });
-    drawPixelText('WING', W / 2, 140 + bob, 5, '#ffffff', {
+    drawPixelText('BIRD', W / 2, 140 + bob, 5, '#ffffff', {
       outline: '#2e1d11',
       outlineW: 3,
       shadow: 'rgba(0,0,0,0.28)',
