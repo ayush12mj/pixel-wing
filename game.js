@@ -1146,315 +1146,308 @@
     }
   }
 
-  function drawFoodBurger(x, y, h, rim) {
-    // Bold espresso outline matching exact PIPE_WIDTH (52px)
-    ctx.fillStyle = rim;
-    ctx.fillRect(x, y, PIPE_WIDTH, h);
+  // ---- Handcrafted Shaped Pixel-Art Junk Food Sprites (baked at 2x crisp scale) ----
+  const FOOD_PAL = {
+    '.': null,
+    'O': '#301e12',
+    'b': '#d68630',
+    'B': '#f4b652',
+    's': '#fff2c2',
+    'd': '#b0621e',
+    'g': '#5ab834',
+    'G': '#90e052',
+    'r': '#de362c',
+    'R': '#f86c56',
+    'a': '#9e1c16',
+    'c': '#fcd13a',
+    'C': '#fff080',
+    'f': '#ce8a16',
+    'p': '#6e381e',
+    'P': '#8e4e2c',
+    'k': '#482212',
+    'm': '#f26aa6',
+    'M': '#ffb2d6',
+    't': '#c43e7a',
+    'y': '#4ce0e8',
+    'w': '#ffffff',
+    'l': '#d4e4ec',
+    'u': '#b0c6d4',
+    'n': '#ece0c4',
+    'N': '#c6ae86',
+    'e': '#6c4626'
+  };
 
-    // Top toasted sesame bun
-    ctx.fillStyle = '#e09134';
-    ctx.fillRect(x + 2, y + 2, PIPE_WIDTH - 4, 6);
-    ctx.fillStyle = '#f5ba5b';
-    ctx.fillRect(x + 4, y + 2, PIPE_WIDTH - 12, 3);
-    ctx.fillStyle = '#c47420';
-    ctx.fillRect(x + PIPE_WIDTH - 8, y + 2, 6, 6);
-    // Sesame seeds
-    ctx.fillStyle = '#fff4c9';
-    ctx.fillRect(x + 8, y + 4, 3, 2);
-    ctx.fillRect(x + 19, y + 3, 3, 2);
-    ctx.fillRect(x + 31, y + 4, 3, 2);
-    ctx.fillRect(x + 41, y + 3, 2, 2);
-
-    // Crisp wavy lettuce
-    ctx.fillStyle = '#5ab836';
-    ctx.fillRect(x + 2, y + 8, PIPE_WIDTH - 4, 3);
-    ctx.fillStyle = '#8ee052';
-    ctx.fillRect(x + 4, y + 8, 8, 2);
-    ctx.fillRect(x + 18, y + 8, 10, 2);
-    ctx.fillRect(x + 35, y + 8, 9, 2);
-
-    // Tomato red strip
-    ctx.fillStyle = '#df3f2e';
-    ctx.fillRect(x + 2, y + 11, PIPE_WIDTH - 4, 2);
-    ctx.fillStyle = '#f76e57';
-    ctx.fillRect(x + 5, y + 11, 14, 1);
-
-    // Seared beef patty
-    ctx.fillStyle = '#6b361e';
-    ctx.fillRect(x + 2, y + 13, PIPE_WIDTH - 4, 5);
-    ctx.fillStyle = '#8a4a2b';
-    ctx.fillRect(x + 4, y + 14, PIPE_WIDTH - 14, 2);
-    ctx.fillStyle = '#4a2312';
-    ctx.fillRect(x + 12, y + 15, 4, 2);
-    ctx.fillRect(x + 28, y + 14, 5, 2);
-
-    // Melted cheddar cheese drape on top of patty
-    ctx.fillStyle = '#fcd13a';
-    ctx.fillRect(x + 4, y + 12, 10, 3);
-    ctx.fillRect(x + 6, y + 15, 6, 2);
-    ctx.fillRect(x + 20, y + 12, 12, 3);
-    ctx.fillRect(x + 24, y + 15, 5, 3);
-    ctx.fillRect(x + 39, y + 12, 8, 3);
-    ctx.fillRect(x + 42, y + 15, 4, 2);
-
-    // Bottom toasted bun
-    ctx.fillStyle = '#e09134';
-    ctx.fillRect(x + 2, y + 18, PIPE_WIDTH - 4, h - 20);
-    ctx.fillStyle = '#f5ba5b';
-    ctx.fillRect(x + 4, y + 18, PIPE_WIDTH - 16, 2);
-    ctx.fillStyle = '#bd6f1c';
-    ctx.fillRect(x + PIPE_WIDTH - 9, y + 18, 7, h - 20);
-  }
-
-  function drawFoodDonut(x, y, h, rim) {
-    ctx.fillStyle = rim;
-    ctx.fillRect(x, y, PIPE_WIDTH, h);
-
-    // Fried golden dough base
-    ctx.fillStyle = '#d99038';
-    ctx.fillRect(x + 2, y + 2, PIPE_WIDTH - 4, h - 4);
-    ctx.fillStyle = '#f2be6b';
-    ctx.fillRect(x + 4, y + 11, PIPE_WIDTH - 14, 3);
-    ctx.fillStyle = '#b56e21';
-    ctx.fillRect(x + PIPE_WIDTH - 8, y + 2, 6, h - 4);
-
-    // Strawberry pink glossy frosting with wavy drips
-    ctx.fillStyle = '#f26ca7';
-    ctx.fillRect(x + 2, y + 2, PIPE_WIDTH - 4, 8);
-    ctx.fillRect(x + 5, y + 10, 7, 4);
-    ctx.fillRect(x + 17, y + 10, 8, 5);
-    ctx.fillRect(x + 31, y + 10, 7, 3);
-    ctx.fillRect(x + 41, y + 10, 6, 4);
-    // Gloss highlight
-    ctx.fillStyle = '#ffb3d6';
-    ctx.fillRect(x + 4, y + 3, PIPE_WIDTH - 16, 2);
-    ctx.fillRect(x + 7, y + 5, 10, 1);
-
-    // Rainbow sprinkles
-    ctx.fillStyle = '#ffe94d';
-    ctx.fillRect(x + 8, y + 6, 4, 2);
-    ctx.fillRect(x + 36, y + 5, 4, 2);
-    ctx.fillStyle = '#4be3e8';
-    ctx.fillRect(x + 18, y + 5, 3, 2);
-    ctx.fillRect(x + 43, y + 8, 3, 2);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(x + 25, y + 8, 4, 2);
-    ctx.fillRect(x + 11, y + 10, 2, 2);
-    ctx.fillStyle = '#8ef04d';
-    ctx.fillRect(x + 30, y + 6, 3, 2);
-
-    // Glazed bottom stripe
-    ctx.fillStyle = '#fff5d6';
-    ctx.fillRect(x + 4, y + h - 5, PIPE_WIDTH - 10, 2);
-  }
-
-  function drawFoodPizza(x, y, h, rim) {
-    ctx.fillStyle = rim;
-    ctx.fillRect(x, y, PIPE_WIDTH, h);
-
-    // Crust rim on left/right + bottom golden crust
-    ctx.fillStyle = '#d48d3a';
-    ctx.fillRect(x + 2, y + 2, PIPE_WIDTH - 4, h - 4);
-    ctx.fillStyle = '#eda953';
-    ctx.fillRect(x + 2, y + 2, PIPE_WIDTH - 8, 4);
-
-    // Tomato sauce rim
-    ctx.fillStyle = '#cf3827';
-    ctx.fillRect(x + 4, y + 6, PIPE_WIDTH - 8, h - 10);
-
-    // Bubbling mozzarella cheese
-    ctx.fillStyle = '#fcdb4f';
-    ctx.fillRect(x + 6, y + 7, PIPE_WIDTH - 12, h - 12);
-    ctx.fillStyle = '#fff29c';
-    ctx.fillRect(x + 8, y + 8, PIPE_WIDTH - 22, 2);
-    // Melted cheese drips over sauce edge
-    ctx.fillRect(x + 10, y + h - 6, 6, 3);
-    ctx.fillRect(x + 26, y + h - 6, 8, 3);
-
-    // Pepperoni discs
-    const peps = [[9, 9], [22, 11], [35, 9]];
-    for (const [px, py] of peps) {
-      ctx.fillStyle = '#b82924';
-      ctx.fillRect(x + px, y + py, 7, 5);
-      ctx.fillStyle = '#e0463d';
-      ctx.fillRect(x + px + 1, y + py + 1, 5, 3);
-      ctx.fillStyle = '#ff9180';
-      ctx.fillRect(x + px + 1, y + py + 1, 2, 1);
+  function bakeFoodSprite(grid, scale = 2) {
+    const h = grid.length;
+    const w = grid[0].length;
+    const day = document.createElement('canvas');
+    day.width = w * scale;
+    day.height = h * scale;
+    const g = day.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    for (let y = 0; y < h; y++) {
+      const row = grid[y];
+      for (let x = 0; x < w; x++) {
+        const col = FOOD_PAL[row[x]];
+        if (col) {
+          g.fillStyle = col;
+          g.fillRect(x * scale, y * scale, scale, scale);
+        }
+      }
     }
-    // Basil herb flecks
-    ctx.fillStyle = '#3b8c2a';
-    ctx.fillRect(x + 18, y + 9, 2, 2);
-    ctx.fillRect(x + 31, y + 14, 2, 2);
-    ctx.fillRect(x + 43, y + 12, 2, 2);
+    // Pre-baked silhouette-accurate night tint (preserves transparent sky corners & donut hole!)
+    const night = document.createElement('canvas');
+    night.width = day.width;
+    night.height = day.height;
+    const ng = night.getContext('2d');
+    ng.imageSmoothingEnabled = false;
+    ng.drawImage(day, 0, 0);
+    ng.globalCompositeOperation = 'source-atop';
+    ng.fillStyle = 'rgba(16, 26, 56, 0.38)';
+    ng.fillRect(0, 0, night.width, night.height);
+    ng.globalCompositeOperation = 'source-over';
+    return { day, night, w: day.width, h: day.height };
   }
 
-  function drawFoodFries(x, y, h, rim) {
-    ctx.fillStyle = rim;
-    ctx.fillRect(x, y, PIPE_WIDTH, h);
-
-    // Background dark inside carton top
-    ctx.fillStyle = '#5c1f16';
-    ctx.fillRect(x + 2, y + 2, PIPE_WIDTH - 4, 11);
-
-    // Golden crispy salted french fries filling full top row cleanly
-    const fries = [
-      [3, 2, 5], [9, 3, 4], [14, 2, 5], [20, 4, 5],
-      [26, 2, 5], [32, 3, 4], [37, 2, 5], [43, 3, 6]
-    ];
-    for (const [fx, fy, fw] of fries) {
-      ctx.fillStyle = '#f5be2c';
-      ctx.fillRect(x + fx, y + fy, fw, 11 - fy + 2);
-      ctx.fillStyle = '#ffe570';
-      ctx.fillRect(x + fx, y + fy, Math.max(1, fw - 2), 9 - fy + 2);
-      ctx.fillStyle = '#cf8c17';
-      ctx.fillRect(x + fx + fw - 1, y + fy, 1, 11 - fy + 2);
+  const FOOD_DEFS = [
+    {
+      name: 'burger',
+      stackH: 29,
+      padTop: 2,
+      flipAlt: false,
+      grid: [
+        '........OOOOOOOOOOOOOOOO........',
+        '.....OOOBBBBBBBBBBBBBBBBBOOO....',
+        '...OOBBBBBsBBBBBBsBBBBBBBBBBO...',
+        '..OBBBsBBBBBBBBBBBBBBBsBBBBbbO..',
+        '.OBBBBBBBBBsBBBBBBBBBBBBBBBBbbO.',
+        '.ObbbbbbbbbbbbbbbbbbbbbbbbbbbbO.',
+        'OOGGGGGgGGGgGGGGgGGGGgGGGGgGGGOO',
+        'OGgggggGgggGggggGggggGggggGgggGO',
+        '.OrrrrrrrrrRRrrrrrrrrrRRrrrrrrO.',
+        'OCCCCCCCCcCCCCCcCCCCCCCCcCCCCCCO',
+        'OccccccccOccccO.OccccccO.OccccO.',
+        '.OppppppkpppppppppkpppppppppppO.',
+        '.OppPPPPppppppPPPPppppppPPppkpO.',
+        '.ObbbbBBBBBBBBBBBBBBBBBBBBbbbbO.',
+        '..ObbbbbbbbbbbbbbbbbbbbbbbbbbO..',
+        '...OOOOOOOOOOOOOOOOOOOOOOOOOO...'
+      ]
+    },
+    {
+      name: 'donut',
+      stackH: 31,
+      padTop: 2,
+      flipAlt: false,
+      grid: [
+        '........OOOOOOOOOOOO........',
+        '.....OOOMMMMMMMMMMMMOOO.....',
+        '...OOMMMwMMmMMMmMMMmMMMOO...',
+        '..OMMmMMMmMMcyMMmMMMmMMMOO..',
+        '.OMMmMMMmMMmMMMmMMGMmMMmMmO.',
+        '.OMmMMmGmmOO....OOMmMMmMmMO.',
+        'OMmMMmMMMO........OMmcyMmMmO',
+        'OMmcyMmMOb........OmmMmMmMmO',
+        'OtmMMmMMO..........OMmMMmMtO',
+        'ObbbbmMMOO........OMMmtbbbbO',
+        '.ObbtbmmttOO....OOtmmtbbbdO.',
+        '.ObbbbbbmmttOOOOttmmbbbbbdO.',
+        '.ObbbBBBBbbbbmmbbbbBBBBbbdO.',
+        '..ObbbbbbbbbbbbbbbbbbbbbdO..',
+        '...ObbbbbbbbbbbbbbbbbbddO...',
+        '.....OObbbbbddddddddOOO.....',
+        '........OOOOOOOOOOOO........'
+      ]
+    },
+    {
+      name: 'pizza',
+      stackH: 25,
+      padTop: 3,
+      flipAlt: true,
+      grid: [
+        '..OOOOOO..........................',
+        '.OBBBBBBOO........................',
+        'OBBbbbBBBBOOOOOO..................',
+        'OBbbbbbBBBBrrrrrOOOOOO............',
+        'OBBbbBBBrrCCCCCCCCCCrrOOOOOO......',
+        'OBbbbBBBrrCCrrCCcCCCrrCCCCCCOOO...',
+        'OBBbbBBBrCCCrrCCcCCCgCCCCCCCrrOO..',
+        'OBbbbbbBrrCCCCCgCCCrrCCCcCCCCCrOO.',
+        'OBBbbBBBrCCCCCCcCCCrrCCCCCCCCCCrO.',
+        'OBbbbBBBrrCCCcCCCCCCcCCCCCCCrrOOO.',
+        'OBBbbBBBrrCCCCCCCCCrrCCrrOOOOO....',
+        'OBbbbBBBrrCCgCCCCCCrrOOOO.........',
+        '.ObbbbbBrrCCCCOOOOOO..............',
+        '..OdddBBrrOOOO....................',
+        '...OOOOOOO........................'
+      ]
+    },
+    {
+      name: 'fries',
+      stackH: 26,
+      padTop: 9,
+      flipAlt: false,
+      grid: [
+        '.....OO...OO...OO.......',
+        '..OO.OCO.OCO..OCO..OO...',
+        '.OCOOOCfOOCfOOCfOOOCfO..',
+        '.OCfOOCfOOCfOOCfOOCfOO..',
+        'OOCfOOCfOOCfOOCfOOCfOCOO',
+        'OCfOOCfOOCfOOCfOOCfOCfO.',
+        '.OCfOOCfOOCfOOCfOOCfOCfO',
+        '.OrrOOOOOOOOOOOOOOOOOrrO',
+        '.OrRRRRRrrrrrrrrrrrRRrrO',
+        '.OrRrrrrrrrrrrrrrrrrrraO',
+        '..OrrRRRRrrCCCCrrRrrraO.',
+        '..OrRrrrrrCrrrrCrrrrraO.',
+        '..OrRrrrrrCrCCrCrrrrraO.',
+        '...OrrRRRrrCrrCrrrrraO..',
+        '...OrRrrrrrCrrCrrrrraO..',
+        '...OrRrrrrrrrrrrrrrraO..',
+        '....OrrrrrrrrrrrrrraO...',
+        '.....OOOOOOOOOOOOOOO....'
+      ]
+    },
+    {
+      name: 'cupcake',
+      stackH: 26,
+      padTop: 11,
+      flipAlt: false,
+      grid: [
+        '............OO..........',
+        '...........OeO..........',
+        '..........OrrO..........',
+        '.........OrRrrO.........',
+        '.........OrrrrO.........',
+        '.......OOMMMMMMOO.......',
+        '.....OOMMMwwwwMMmOO.....',
+        '...OOMMwwwwwwwwwMmMO....',
+        '..OMMwwwwwMMMMwwwwmMO...',
+        '.OMMMmmMMMMMMMMMMmmmMO..',
+        '.OmmMMMMMMMMMMMMMMMMtO..',
+        'OOMMMmMMMMmMMMMmMMMMmMOO',
+        'OwwOwwOwwOwwOwwOwwOwwOwO',
+        '.OnNnnNnnNnnNnnNnnNnnNO.',
+        '..OnNnnNnnNnnNnnNnnNnO..',
+        '..OnNnnNnnNnnNnnNnnNnO..',
+        '...OnNnnNnnNnnNnnNnNO...',
+        '...OnNnnNnnNnnNnnNnNO...',
+        '....OOOOOOOOOOOOOOOO....'
+      ]
+    },
+    {
+      name: 'soda',
+      stackH: 28,
+      padTop: 13,
+      flipAlt: true,
+      grid: [
+        '.............OOOO.....',
+        '............OrwwO.....',
+        '...........OwwrO......',
+        '..........OrwwO.......',
+        '.........OwwrO........',
+        '......OOOOOOOOOO......',
+        '....OOwwwwwwwwwwOO....',
+        '...OwwllllllllllluO...',
+        '..OwwwllllllllllluuO..',
+        '..OOOOOOOOOOOOOOOOOO..',
+        '..OwrrwwrrwwrrwwrrwO..',
+        '..OwrrwwrrwwrrwwrrwO..',
+        '...OrrwwrrwwrrwwrruO..',
+        '...OrrwwrrwwrrwwrruO..',
+        '...OrrwwccCCccwwrruO..',
+        '...OrrwwCCCCCCwwrruO..',
+        '....OrwwrrwwrrwwruO...',
+        '....OrwwrrwwrrwwruO...',
+        '....OrwwrrwwrrwwruO...',
+        '.....OrrwwrrwwrruO....',
+        '......OOOOOOOOOO......'
+      ]
     }
-
-    // Classic red fast-food carton
-    ctx.fillStyle = '#d93226';
-    ctx.fillRect(x + 2, y + 11, PIPE_WIDTH - 4, h - 13);
-    ctx.fillStyle = '#f25746';
-    ctx.fillRect(x + 4, y + 12, 9, h - 15);
-    ctx.fillStyle = '#9e1f16';
-    ctx.fillRect(x + PIPE_WIDTH - 9, y + 11, 7, h - 13);
-    // Curved golden trim lip
-    ctx.fillStyle = '#ffd138';
-    ctx.fillRect(x + 2, y + 11, PIPE_WIDTH - 4, 2);
-    // Crisp golden pixel arch badge in center
-    ctx.fillRect(x + 19, y + 15, 3, 6);
-    ctx.fillRect(x + 24, y + 16, 3, 5);
-    ctx.fillRect(x + 29, y + 15, 3, 6);
-    ctx.fillRect(x + 21, y + 14, 9, 2);
-  }
-
-  function drawFoodCake(x, y, h, rim) {
-    ctx.fillStyle = rim;
-    ctx.fillRect(x, y, PIPE_WIDTH, h);
-
-    // Whipped vanilla frosting top with cherry specks
-    ctx.fillStyle = '#fff5e6';
-    ctx.fillRect(x + 2, y + 2, PIPE_WIDTH - 4, 5);
-    ctx.fillStyle = '#ffe2e8';
-    ctx.fillRect(x + 4, y + 5, PIPE_WIDTH - 8, 2);
-    // Cherries
-    ctx.fillStyle = '#d92836';
-    ctx.fillRect(x + 11, y + 3, 4, 3);
-    ctx.fillRect(x + 24, y + 3, 4, 3);
-    ctx.fillRect(x + 37, y + 3, 4, 3);
-    ctx.fillStyle = '#ff9ea6';
-    ctx.fillRect(x + 12, y + 3, 1, 1);
-    ctx.fillRect(x + 25, y + 3, 1, 1);
-    ctx.fillRect(x + 38, y + 3, 1, 1);
-
-    // Upper chocolate sponge
-    ctx.fillStyle = '#5c311d';
-    ctx.fillRect(x + 2, y + 7, PIPE_WIDTH - 4, 5);
-    ctx.fillStyle = '#754026';
-    ctx.fillRect(x + 4, y + 8, PIPE_WIDTH - 14, 3);
-
-    // Strawberry jam + cream middle layer
-    ctx.fillStyle = '#e84162';
-    ctx.fillRect(x + 2, y + 12, PIPE_WIDTH - 4, 2);
-    ctx.fillStyle = '#fff3d9';
-    ctx.fillRect(x + 2, y + 14, PIPE_WIDTH - 4, 3);
-
-    // Lower chocolate sponge
-    ctx.fillStyle = '#5c311d';
-    ctx.fillRect(x + 2, y + 17, PIPE_WIDTH - 4, h - 19);
-    ctx.fillStyle = '#3f2012';
-    ctx.fillRect(x + PIPE_WIDTH - 8, y + 7, 6, h - 9);
-  }
-
-  function drawFoodSoda(x, y, h, rim) {
-    ctx.fillStyle = rim;
-    ctx.fillRect(x, y, PIPE_WIDTH, h);
-
-    // Crisp silver/white lid rim
-    ctx.fillStyle = '#edf4f7';
-    ctx.fillRect(x + 2, y + 2, PIPE_WIDTH - 4, 4);
-    ctx.fillStyle = '#b9cbd4';
-    ctx.fillRect(x + 2, y + 5, PIPE_WIDTH - 4, 2);
-
-    // Retro red & white vertical striped soda cup
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(x + 2, y + 7, PIPE_WIDTH - 4, h - 9);
-    ctx.fillStyle = '#e0362f';
-    for (let sx = 4; sx < PIPE_WIDTH - 4; sx += 10) {
-      ctx.fillRect(x + sx, y + 7, 5, h - 9);
-    }
-    // Ice sparkle highlight left + shadow right
-    ctx.fillStyle = 'rgba(255,255,255,0.45)';
-    ctx.fillRect(x + 5, y + 8, 4, h - 11);
-    ctx.fillStyle = 'rgba(46,29,17,0.22)';
-    ctx.fillRect(x + PIPE_WIDTH - 9, y + 7, 7, h - 9);
-
-    // Little red bubble/drop stripe
-    ctx.fillStyle = '#d93226';
-    ctx.fillRect(x + 2, y + Math.floor(h / 2) + 1, PIPE_WIDTH - 4, 3);
-    ctx.fillStyle = '#ffd633';
-    ctx.fillRect(x + 14, y + Math.floor(h / 2) + 1, 24, 3);
-  }
-
-  const JUNK_FOODS = [
-    { h: 24, draw: drawFoodBurger },
-    { h: 22, draw: drawFoodDonut },
-    { h: 22, draw: drawFoodPizza },
-    { h: 26, draw: drawFoodFries },
-    { h: 24, draw: drawFoodCake },
-    { h: 26, draw: drawFoodSoda }
   ];
 
-  function drawJunkStack(x, edgeY, dir, limitY, seed, rim) {
-    // dir = -1 builds UP from top gap edge to 0; dir = +1 builds DOWN from bottom gap edge to GROUND_Y
-    ctx.save();
-    ctx.beginPath();
-    if (dir < 0) {
-      ctx.rect(x - 1, 0, PIPE_WIDTH + 2, Math.max(0, edgeY));
-    } else {
-      ctx.rect(x - 1, edgeY, PIPE_WIDTH + 2, Math.max(0, limitY - edgeY));
-    }
-    ctx.clip();
+  const JUNK_FOODS = FOOD_DEFS.map((def) => ({
+    ...def,
+    sprite: bakeFoodSprite(def.grid, 2)
+  }));
 
+  function foodHash(seed, step) {
+    let h = Math.imul(seed ^ Math.imul(step + 1, 374761393), 668265263);
+    h = (h ^ (h >>> 13)) >>> 0;
+    return h;
+  }
+
+  function pickFoodIndex(seed, step, prevIdx) {
+    const n = JUNK_FOODS.length;
+    const h = foodHash(seed, step);
+    if (prevIdx < 0) return h % n;
+    const offset = 1 + (h % (n - 1));
+    return (prevIdx + offset) % n;
+  }
+
+  function drawJunkStack(centerX, edgeY, dir, limitY, seed) {
+    // dir = -1 builds UP from top gap edge (flipped upside-down so cherries/straws/buns face the gap!)
+    // dir = +1 builds DOWN from bottom gap edge (upright)
+    const items = [];
     let cursorY = edgeY;
-    let idx = 0;
-    while (dir < 0 ? cursorY > 0 : cursorY < limitY) {
-      const pick = (seed + idx * 5 + Math.floor(idx / 2)) % JUNK_FOODS.length;
-      const food = JUNK_FOODS[pick];
-      const fy = dir < 0 ? cursorY - food.h : cursorY;
-      food.draw(x, fy, food.h, rim);
-      // Subtle ambient depth shadow between stacked foods
-      ctx.fillStyle = 'rgba(46,29,17,0.22)';
-      if (dir < 0) {
-        ctx.fillRect(x + 2, fy + 1, PIPE_WIDTH - 4, 2);
-      } else {
-        ctx.fillRect(x + 2, fy + food.h - 2, PIPE_WIDTH - 4, 2);
+    let step = 0;
+    let prevIdx = -1;
+    while (dir < 0 ? cursorY > -12 : cursorY < limitY + 12) {
+      const idx = pickFoodIndex(seed, step, prevIdx);
+      prevIdx = idx;
+      const food = JUNK_FOODS[idx];
+      const h = foodHash(seed + 7919, step);
+      const wobble = (h % 5) - 2; // subtle ±2px precarious stack balance
+      const flipX = food.flipAlt && ((h & 8) !== 0);
+      items.push({ food, cursorY, wobble, flipX });
+      cursorY += dir * food.stackH;
+      step++;
+    }
+
+    const nightAmt = Math.min(0.85, currentPal.starAlpha);
+
+    // Draw farthest-from-gap first so the gap-edge food layers crisply in front
+    for (let i = items.length - 1; i >= 0; i--) {
+      const { food, cursorY: cy, wobble, flipX } = items[i];
+      const sp = food.sprite;
+      const cx = Math.round(centerX + wobble);
+
+      ctx.save();
+      ctx.translate(cx, Math.round(cy));
+      if (dir < 0) ctx.scale(flipX ? -1 : 1, -1);
+      else if (flipX) ctx.scale(-1, 1);
+
+      // Anchor sprite so solid body edge sits flush on y=0 (decorative straw/cherry/fries poke upward into -padTop)
+      const drawX = -Math.round(sp.w / 2);
+      const drawY = -food.padTop;
+
+      // Subtle contact shadow cast onto the next food behind it
+      if (i < items.length - 1) {
+        ctx.fillStyle = 'rgba(46, 29, 17, 0.24)';
+        ctx.fillRect(Math.round(-sp.w * 0.34), Math.round(food.stackH - 1), Math.round(sp.w * 0.68), 3);
       }
-      cursorY += dir * food.h;
-      idx++;
-    }
 
-    // Subtle atmospheric night tint so stacks sit naturally in sunset/night skies
-    if (currentPal.starAlpha > 0.08) {
-      const tintA = Math.min(0.28, currentPal.starAlpha * 0.24);
-      ctx.fillStyle = `rgba(18, 28, 58, ${tintA.toFixed(2)})`;
-      if (dir < 0) ctx.fillRect(x, 0, PIPE_WIDTH, edgeY);
-      else ctx.fillRect(x, edgeY, PIPE_WIDTH, limitY - edgeY);
-    }
+      ctx.drawImage(sp.day, drawX, drawY);
+      if (nightAmt > 0.05) {
+        ctx.globalAlpha = nightAmt;
+        ctx.drawImage(sp.night, drawX, drawY);
+        ctx.globalAlpha = 1;
+      }
 
-    ctx.restore();
+      ctx.restore();
+    }
   }
 
   function drawPipe(p) {
-    const x = Math.round(p.x);
-    const rim = rgbCss(currentPal.pipeRim);
+    const centerX = Math.round(p.x + PIPE_WIDTH / 2);
     const seed = p.seed ?? 0;
 
-    // Top stack (builds UP from gap edge)
-    drawJunkStack(x, p.topH, -1, 0, seed, rim);
+    // Top stack: flipped upside-down pointing toward the gap
+    drawJunkStack(centerX, p.topH, -1, 0, seed);
 
-    // Bottom stack (builds DOWN from gap edge)
+    // Bottom stack: upright rising from the grass up to the gap
     const botY = p.topH + PIPE_GAP;
-    drawJunkStack(x, botY, 1, GROUND_Y, seed + 3, rim);
+    drawJunkStack(centerX, botY, 1, GROUND_Y, seed + 17);
   }
 
   function drawGround() {

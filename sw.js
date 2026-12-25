@@ -1,4 +1,4 @@
-const CACHE_NAME = 'healthy-bird-v2';
+const CACHE_NAME = 'healthy-bird-v3';
 const ASSETS = [
   './',
   './index.html',
